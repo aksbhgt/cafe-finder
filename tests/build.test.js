@@ -17,7 +17,7 @@ test("production build includes required files, headers, and only the placeholde
 
   for (const file of [
     "index.html", "style.css", "app.js", "directions.js", "pwa.js", "sw.js",
-    "manifest.json", "config.js", "_headers", "og-image.jpg", "og-image-v2.jpg", "robots.txt",
+    "manifest.json", "config.js", "_headers", "og-image-v2.jpg", "robots.txt",
     "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
     "icons/icon-maskable-512.png", "icons/apple-touch-icon.png",
   ]) {
@@ -44,13 +44,9 @@ test("production build includes required files, headers, and only the placeholde
     }
     assert.fail(`dist/${file} has no JPEG dimensions`);
   }
-  const ogImage = path.join(dist, "og-image.jpg");
-  const ogImageV2 = path.join(dist, "og-image-v2.jpg");
+  const ogImage = path.join(dist, "og-image-v2.jpg");
   assert.deepEqual(jpegDimensions(ogImage), { width: 1200, height: 630 });
-  assert.deepEqual(fs.readFileSync(ogImage), fs.readFileSync(path.join(root, "og-image.jpg")));
-  assert.deepEqual(jpegDimensions(ogImageV2), { width: 1200, height: 630 });
-  assert.deepEqual(fs.readFileSync(ogImageV2), fs.readFileSync(path.join(root, "og-image-v2.jpg")));
-  assert.deepEqual(fs.readFileSync(ogImageV2), fs.readFileSync(ogImage));
+  assert.deepEqual(fs.readFileSync(ogImage), fs.readFileSync(path.join(root, "og-image-v2.jpg")));
 
   const html = fs.readFileSync(path.join(dist, "index.html"), "utf8");
   assert.match(html, /<meta property="og:image" content="https:\/\/cafe-finder\.pages\.dev\/og-image-v2\.jpg">/);

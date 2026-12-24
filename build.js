@@ -16,7 +16,7 @@ if (!key) {
   process.exit(1);
 }
 
-const files = ["index.html", "style.css", "app.js", "directions.js", "pwa.js", "sw.js", "manifest.json", "_headers", "og-image.jpg", "og-image-v2.jpg", "robots.txt"];
+const files = ["index.html", "style.css", "app.js", "directions.js", "pwa.js", "sw.js", "manifest.json", "_headers", "og-image-v2.jpg", "robots.txt"];
 fs.rmSync("dist", { recursive: true, force: true });
 fs.mkdirSync("dist");
 files.forEach((f) => fs.copyFileSync(f, `dist/${f}`));

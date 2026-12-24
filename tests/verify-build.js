@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, "..");
 const dist = path.join(root, "dist");
 const required = [
   "index.html", "style.css", "app.js", "directions.js", "pwa.js", "sw.js",
-  "manifest.json", "config.js", "_headers", "og-image.jpg", "og-image-v2.jpg", "robots.txt",
+  "manifest.json", "config.js", "_headers", "og-image-v2.jpg", "robots.txt",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
   "icons/icon-maskable-512.png", "icons/apple-touch-icon.png",
 ];
