@@ -17,12 +17,17 @@ test("production build includes required files, headers, and only the placeholde
 
   for (const file of [
     "index.html", "style.css", "app.js", "directions.js", "pwa.js", "sw.js",
-    "manifest.json", "config.js", "_headers", "og-image.jpg",
+    "manifest.json", "config.js", "_headers", "og-image.jpg", "robots.txt",
     "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
     "icons/icon-maskable-512.png", "icons/apple-touch-icon.png",
   ]) {
     assert.ok(fs.existsSync(path.join(dist, file)), `missing dist/${file}`);
   }
+
+  const robots = fs.readFileSync(path.join(dist, "robots.txt"), "utf8");
+  assert.match(robots, /^User-agent: \*$/m);
+  assert.match(robots, /^Allow: \/$/m);
+  assert.equal(robots, fs.readFileSync(path.join(root, "robots.txt"), "utf8"));
 
   function jpegDimensions(file) {
     const buf = fs.readFileSync(file);
