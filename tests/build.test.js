@@ -17,7 +17,7 @@ test("production build includes required files, headers, and only the placeholde
 
   for (const file of [
     "index.html", "style.css", "app.js", "directions.js", "pwa.js", "sw.js",
-    "manifest.json", "config.js", "_headers",
+    "manifest.json", "config.js", "_headers", "og-image.png",
     "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
     "icons/icon-maskable-512.png", "icons/apple-touch-icon.png",
   ]) {
