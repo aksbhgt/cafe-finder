@@ -1,57 +1,165 @@
-# Cafe Finder
+# ☕ Cafe Finder
 
-Cafe discovery by vibe, with in-app directions. Plain HTML, CSS and JavaScript, installable as a PWA.
+**Find your next corner table.**
 
-## Run locally
-1. Get a key (no card): https://developers.google.com/maps/demo-key (personal Google account).
-2. `cp .env.example .env` and replace the placeholder with your key. Never commit `.env` or a local `config.js`.
-3. `npm start`, then open http://localhost:8000. No packages to install; `npm start` runs the production build into `dist/` and serves that folder.
+Cafe Finder helps you discover cafes based on your mood, explore nearby places, and get directions — all in one lightweight, installable web app.
 
-`npm run build` only builds `dist/` (including `config.js` and `_headers`). A local, untracked `config.js` also works as a build-time key fallback.
+[Live Website](https://cafe-finder.pages.dev/) · [GitHub Repository](https://github.com/aksbhgt/cafe-finder)
 
-On Windows without `python` on PATH: `npm run build`, then `py -m http.server 8000 -d dist`.
+---
 
-## Test and build
-- `npm run build` — creates `dist/` and writes `dist/config.js` from `MAPS_API_KEY`.
-- `npm test` — runs the build, geolocation, and credential hygiene tests using Node's built-in test runner.
-- `node tests/verify-build.js` — checks the generated `dist/` files, headers, and absence of credential patterns in `dist/` and Git-tracked files.
+## ✨ Features
 
-GitHub Actions runs these checks on pushes and pull requests using a harmless placeholder key, plus `npm audit`.
+- **Discover by vibe** — Find cafes based on your mood and preferences.
+- **Smart search** — Search by cafe name, keyword, area, or city.
+- **Nearby discovery** — Find cafes around your current location.
+- **Interactive map** — Explore cafe locations using Google Maps.
+- **Filters** — Filter by category, price range, distance, and availability.
+- **Cafe details** — Explore available photos and place information.
+- **Saved cafes** — Save your favourite places and keep personal notes.
+- **Surprise me** — Discover a random cafe.
+- **Meet in the middle** — Find a convenient meeting point.
+- **In-app directions** — View routes, steps, and live location.
+- **Progressive Web App** — Install Cafe Finder on supported devices.
 
-## Deploy with GitHub and Cloudflare Pages
-1. Create an empty repository on GitHub, then in this folder:
+## 🛠️ Built With
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Google Maps JavaScript API
+- Google Places API
+- Google Routes API
+- Service Workers
+- Web App Manifest
+
+No frontend framework or application backend is required.
+
+## 🚀 Run Locally
+
+### Requirements
+
+- Node.js
+- A Google Maps API key
+
+### Setup
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/aksbhgt/cafe-finder.git
+   cd cafe-finder
    ```
-   git init
-   git add .
-   git commit -m "Cafe Finder"
-   git branch -M main
-   git remote add origin https://github.com/YOUR_NAME/cafe-finder.git
-   git push -u origin main
+
+2. Create your environment file:
+
+   ```bash
+   cp .env.example .env
    ```
-2. Cloudflare dashboard: Workers & Pages > Create > Pages > Connect to Git, pick the repository.
-3. Framework preset: None. Build command: `npm run build`. Output directory: `dist`.
-4. Add the environment variable `MAPS_API_KEY`, then deploy. Every push redeploys.
 
-## Security headers and CSP
-`_headers` is copied into `dist/` by `build.js`. It sets `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` (geolocation allowed for this site only), and a CSP in **Report-Only** mode.
+3. Add your Google Maps API key to `.env`:
 
-Before enforcing the CSP, deploy to a preview (or serve locally) and exercise all features: search, map tiles, markers, photos, directions/routes, and Google Fonts. Open the browser DevTools console and review CSP violation reports. If any required Google domain is blocked, update the directives in `_headers`; once violations are clean, rename `Content-Security-Policy-Report-Only` to `Content-Security-Policy`. Do not add HSTS until you have verified how it would affect every subdomain.
+   ```env
+   MAPS_API_KEY=your_google_maps_api_key
+   ```
 
-## Privacy
-- Location is requested only when you choose "Near me", directions, or live following.
-- Saved cafes and notes stay in this browser's local storage; there are no accounts or cross-device sync.
-- Google Maps, Places, and Routes services receive the requests needed to show cafes and directions.
+4. Start the application:
 
-## Install as an app
-Android/desktop: tap "Install app". iPhone: open in Safari, Share, Add to Home Screen.
+   ```bash
+   npm start
+   ```
 
-## Good to know
-- The browser must receive the Maps key, so visitors can see it. It stays out of Git.
-  Restrict it to your site's address in Google Cloud Console if your key allows it.
-- The Demo Key allows 100 requests per day per API, shared by all visitors, and is for
-  prototyping only. A public launch needs a key with billing.
-- The Demo Key returns no user photos or reviews, so cards show illustrations. Tap a card to
-  see photos on Google Maps. A billed key that returns photos shows them automatically.
-- Directions show the route, steps and your live position. There is no voice guidance or
-  automatic rerouting. Don't use it while driving.
-- Offline, the app opens and your saved list and notes remain. Maps and search need a connection.
+5. Open:
+
+   [http://localhost:8000](http://localhost:8000)
+
+`npm start` builds the production files into `dist/` and serves that directory locally.
+
+No separate package installation is required for the current project.
+
+**Windows alternative:** If Python is not available as `python`, run:
+
+```bash
+npm run build
+py -m http.server 8000 -d dist
+```
+
+## 🧪 Testing & Build
+
+| Command | Purpose |
+|---|---|
+| `npm start` | Build and serve locally |
+| `npm run build` | Generate production files in `dist/` |
+| `npm test` | Run automated tests |
+| `node tests/verify-build.js` | Verify production output and security checks |
+
+The automated tests cover build output, geolocation behavior, and credential hygiene.
+
+GitHub Actions runs the project checks on pushes and pull requests, including `npm audit`.
+
+## 🌐 Deployment
+
+Cafe Finder is hosted using **Cloudflare Pages** and connected to GitHub.
+
+- **Hosting:** Cloudflare Pages
+- **Repository:** GitHub
+- **Branch:** `main`
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
+- **Environment variable:** `MAPS_API_KEY`
+
+Every push to the connected production branch triggers a new deployment.
+
+Live application: https://cafe-finder.pages.dev/
+
+## 🔐 Security
+
+Security is treated as part of the application, not an afterthought.
+
+- API credentials are kept out of Git.
+- `.env` and local `config.js` files are excluded from version control.
+- Google Maps API keys should be restricted through Google Cloud Console.
+- Production responses include security headers.
+- Content Security Policy is currently configured in Report-Only mode for compatibility testing.
+- Automated credential scanning helps prevent accidental secret exposure.
+- GitHub Actions performs automated validation and dependency auditing.
+
+The Google Maps browser key is necessarily visible to visitors. It must be restricted to the intended website origin and only the required APIs should be enabled.
+
+## 🔒 Privacy
+
+Cafe Finder is designed to minimize data collection.
+
+- Location is requested only when you explicitly use location-dependent features.
+- Saved cafes and personal notes are stored locally in your browser.
+- There are no user accounts or cross-device synchronization.
+- Cafe Finder does not operate its own backend to store user locations or saved cafes.
+- Google Maps services receive the requests necessary to provide maps, places, and directions.
+
+## 📱 Install Cafe Finder
+
+Cafe Finder supports installation as a Progressive Web App.
+
+- **Android:** Use the browser's Install App option.
+- **Desktop:** Select Install App in a supported browser.
+- **iPhone/iPad:** Open the website in Safari, select Share, and choose Add to Home Screen.
+
+## ⚠️ Important Notes
+
+- Google Maps functionality requires a valid API key.
+- Google's demo key is intended for prototyping and has usage limitations.
+- Some place photos and reviews require an appropriately configured, billed Google Maps API key.
+- Offline access preserves the app shell and locally saved information, but maps and search require an internet connection.
+- Directions provide route information and steps, but do not provide voice navigation or automatic rerouting. Do not interact with the app while driving.
+
+---
+
+## 👨‍💻 Author
+
+**Akash Bhagat**
+
+- GitHub: [@aksbhgt](https://github.com/aksbhgt)
+
+---
+
+*Built to make finding your next favourite cafe a little easier.*
