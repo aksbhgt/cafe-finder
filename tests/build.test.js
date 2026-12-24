@@ -17,12 +17,38 @@ test("production build includes required files, headers, and only the placeholde
 
   for (const file of [
     "index.html", "style.css", "app.js", "directions.js", "pwa.js", "sw.js",
-    "manifest.json", "config.js", "_headers", "og-image.png",
+    "manifest.json", "config.js", "_headers", "og-image.jpg",
     "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
     "icons/icon-maskable-512.png", "icons/apple-touch-icon.png",
   ]) {
     assert.ok(fs.existsSync(path.join(dist, file)), `missing dist/${file}`);
   }
+
+  function jpegDimensions(file) {
+    const buf = fs.readFileSync(file);
+    assert.equal(buf[0], 0xff, `dist/${file} is not a JPEG`);
+    assert.equal(buf[1], 0xd8, `dist/${file} is not a JPEG`);
+    assert.equal(buf.at(-2), 0xff, `dist/${file} is not a complete JPEG`);
+    assert.equal(buf.at(-1), 0xd9, `dist/${file} is not a complete JPEG`);
+    for (let i = 2; i < buf.length - 9; i++) {
+      if (buf[i] !== 0xff) continue;
+      const marker = buf[i + 1];
+      if (marker >= 0xc0 && marker <= 0xc3) {
+        return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+      }
+    }
+    assert.fail(`dist/${file} has no JPEG dimensions`);
+  }
+  const ogImage = path.join(dist, "og-image.jpg");
+  assert.deepEqual(jpegDimensions(ogImage), { width: 1200, height: 630 });
+  assert.deepEqual(fs.readFileSync(ogImage), fs.readFileSync(path.join(root, "og-image.jpg")));
+
+  const html = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+  assert.match(html, /<meta property="og:image" content="https:\/\/cafe-finder\.pages\.dev\/og-image\.jpg">/);
+  assert.match(html, /<meta property="og:image:type" content="image\/jpeg">/);
+  assert.match(html, /<meta property="og:image:width" content="1200">/);
+  assert.match(html, /<meta property="og:image:height" content="630">/);
+  assert.match(html, /<meta name="twitter:image" content="https:\/\/cafe-finder\.pages\.dev\/og-image\.jpg">/);
 
   const config = fs.readFileSync(path.join(dist, "config.js"), "utf8");
   assert.match(config, /PASTE_CI_PLACEHOLDER_KEY/);
