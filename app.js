@@ -114,7 +114,11 @@ async function init() {
       const point = e.latLng.toJSON();
       meetMode && center ? setFriend(point) : setCenter(point);
     });
-    locate();
+    if (!center) {
+      setStatus("Set a location to find cafes: type an area, tap the map, or use Near me.");
+      $("list").replaceChildren(emptyState("Where should we look?",
+        "Type an area or city above, tap the map, or use Near me."));
+    }
   } catch (err) {
     fail(err.message);
   }
@@ -138,9 +142,11 @@ async function locate() {
     showBanner("");
     setCenter(position);
   } catch (err) {
-    const message = err.code === 1
+    const message = err?.code === 1
       ? "Location permission is off. Type an area or city, tap the map, or allow location in your browser settings."
-      : "Couldn't find your location. Type an area or city, or tap the map.";
+      : err?.message === "unsupported"
+        ? "Location isn't available in this browser. Type an area or city, or tap the map."
+        : "Couldn't find your location. Type an area or city, or tap the map.";
     showBanner(message);
     setStatus(message);
     if (!center) $("list").replaceChildren(emptyState("Where should we look?", "Type an area or city above."));
