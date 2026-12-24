@@ -49,11 +49,11 @@ test("production build includes required files, headers, and only the placeholde
   assert.deepEqual(fs.readFileSync(ogImage), fs.readFileSync(path.join(root, "og-image.jpg")));
 
   const html = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-  assert.match(html, /<meta property="og:image" content="https:\/\/cafe-finder\.pages\.dev\/og-image\.jpg">/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/cafe-finder\.pages\.dev\/og-image\.jpg\?v=2">/);
   assert.match(html, /<meta property="og:image:type" content="image\/jpeg">/);
   assert.match(html, /<meta property="og:image:width" content="1200">/);
   assert.match(html, /<meta property="og:image:height" content="630">/);
-  assert.match(html, /<meta name="twitter:image" content="https:\/\/cafe-finder\.pages\.dev\/og-image\.jpg">/);
+  assert.match(html, /<meta name="twitter:image" content="https:\/\/cafe-finder\.pages\.dev\/og-image\.jpg\?v=2">/);
 
   const config = fs.readFileSync(path.join(dist, "config.js"), "utf8");
   assert.match(config, /PASTE_CI_PLACEHOLDER_KEY/);
