@@ -67,6 +67,8 @@ body[data-view=saved] #saved { display: block; width: 100%; max-width: 1000px; j
 .actions button { flex: 1; padding: 6px 8px; font-size: 14px; }
 details summary { cursor: pointer; padding: 6px 0; overflow-wrap: anywhere; }
 details select, details textarea { display: block; width: 100%; margin-top: 6px; }
+.privacy { margin-top: 24px; padding-top: 10px; border-top: 1px solid var(--sand); }
+.privacy p { margin: 0; }
 
 .empty { grid-column: 1 / -1; border: 1px dashed var(--espresso); border-radius: 6px; padding: 28px; text-align: center; }
 .skeleton { height: 280px; border-radius: 6px; background: var(--sand); animation: pulse 1.2s ease-in-out infinite alternate; }

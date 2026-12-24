@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "build": "node build.js",
+    "test": "node --test tests/build.test.js tests/geolocation.test.js tests/credential-hygiene.test.js",
+    "verify": "node tests/verify-build.js",
     "start": "npm run build && python -m http.server 8000 -d dist"
   }
 }
